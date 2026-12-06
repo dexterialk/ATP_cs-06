@@ -112,6 +112,9 @@ export default function Hero() {
               </svg>
             </button>
           )}
+
+          {/* Ground shadow: sits right under the ball, only in the hero, fading out as the hero scrolls away. */}
+          <div ref={shadowRef} className="hero__shadow" aria-hidden="true"></div>
         </figure>
 
         <p className="hero__description">
@@ -126,9 +129,6 @@ export default function Hero() {
           </a>
         </div>
       </div>
-
-      {/* Ground shadow: a separate element, only in the hero, fading out as the hero scrolls away. */}
-      <div ref={shadowRef} className="hero__shadow" aria-hidden="true"></div>
     </section>
   );
 }
