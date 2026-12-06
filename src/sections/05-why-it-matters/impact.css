@@ -12,8 +12,12 @@
     .vn-impact .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
     .vn-impact .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
   }
+  /* Phones: one column. Two columns left each text only about 150px wide. The figure gets bigger and the text a little larger. */
   @media (max-width: 560px) {
+    .vn-impact .g4 { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
     .vn-impact .stat { border-left: 0; padding-left: 0; padding-block: 24px; }
     .vn-impact .stat + .stat { border-top: 1px solid var(--line); }
+    .vn-impact .stat b { font-size: 44px; }
+    .vn-impact .stat p { font-size: 16px; max-width: 34em; }
   }
 }
