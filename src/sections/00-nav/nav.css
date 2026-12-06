@@ -184,7 +184,19 @@
   .nav__links.is-open > li:nth-child(6) { transition-delay: 0.24s; }
   .nav__links.is-open > li:nth-child(7) { transition-delay: 0.28s; }
   .nav__links.is-open > li:nth-child(8) { transition-delay: 0.32s; }
-  .nav__link { min-height: 48px; padding-inline: 1rem; font-size: var(--text-base); border-radius: var(--radius-md); }
+  /* Menu links: large Archivo (the heading font), thin dividers, no boxes */
+  .nav__links .nav__link {
+    min-height: 56px;
+    padding: 0.75rem 0.5rem;
+    font-family: var(--font-archivo, "Archivo"), var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    border-radius: 0;
+    color: var(--green);
+  }
+  .nav__links .nav__link:hover { background: transparent; color: var(--sage-text); }
+  .nav__links > li:not(:last-child):not(.nav__menu-cta) { border-bottom: 1px solid rgb(28 42 32 / 0.08); }
 }
 
 /* Phones: a slimmer bar (logo and Menu only), closer to the top edge, so more of the page shows.
@@ -198,13 +210,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.25rem 1rem;
+    padding: 0.5rem 0.5rem 0;
   }
-  .nav__menu-mode-label { font-size: var(--text-base); font-weight: 600; color: var(--green); }
+  .nav__menu-mode-label { font-size: var(--text-sm); font-weight: 600; color: var(--sage-text); } /* 5.3:1 on white */
   .nav__cta { display: none; }
-  .nav__menu-cta { display: block; margin-top: 0.5rem; }
-  .nav__menu-cta .button { width: 100%; }
-  .nav__menu-cta .button { background: var(--green); color: var(--cream); } /* solid green on the white menu, so it never looks switched off (cream on green 12.7:1) */
+  .nav__menu-cta { display: block; margin-top: 0.75rem; }
+  .nav__menu-cta .button { width: 100%; min-height: 52px; border-radius: var(--radius-pill); background: var(--green); color: var(--cream); } /* solid green on the white menu, so it never looks switched off (cream on green 12.7:1) */
   .nav__menu-cta .button:hover { background: var(--green-hover); }
   .nav__mode-option { min-width: 40px; min-height: 44px; padding-inline: 0.5rem; font-size: 0.75rem; } /* 44px tall: easy to tap */
 }
