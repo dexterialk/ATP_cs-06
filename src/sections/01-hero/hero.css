@@ -203,16 +203,6 @@
   .hero__ball { grid-area: 1 / 2 / 6 / 3; align-self: center; margin: 0; }
 }
 
-/* ---- Join now: a cream pill on the dark green; lifts a little on hover and the arrow moves up and right ---- */
-.hero .button--light {
-  background: var(--cream);
-  color: var(--green);
-  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast), box-shadow var(--dur-fast);
-}
-.hero .button--light:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
-.hero .button--light svg { transition: transform var(--dur-fast) var(--ease); }
-.hero .button--light:hover svg { transform: translate(2px, -2px); }
-
 /* ---- Entrance: plays once on load, one piece after another (about 1.5s in total) ----
    `translate` and `scale` are used instead of `transform` so they never fight the transforms above.
    Static mode removes animations (base.css), so everything just shows in its final place. */

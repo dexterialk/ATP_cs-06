@@ -125,7 +125,7 @@
 .nav__mode-option[aria-pressed="true"] { color: var(--cream); } /* the highlight behind it is the filled part */
 .nav__mode-option[aria-pressed="true"]:hover { background: transparent; }
 
-.nav__cta { border-radius: var(--radius-pill); min-height: 44px; padding-block: 0.625rem; }
+.nav__cta { min-height: 44px; padding-block: 0.625rem; }
 .nav__toggle { display: none; }
 
 /* Below 1080px the links move into a disclosure menu. Without JS the
@@ -215,8 +215,7 @@
   .nav__menu-mode-label { font-size: var(--text-sm); font-weight: 600; color: var(--sage-text); } /* 5.3:1 on white */
   .nav__cta { display: none; }
   .nav__menu-cta { display: block; margin-top: 0.75rem; }
-  .nav__menu-cta .button { width: 100%; min-height: 52px; border-radius: var(--radius-pill); background: var(--green); color: var(--cream); } /* solid green on the white menu, so it never looks switched off (cream on green 12.7:1) */
-  .nav__menu-cta .button:hover { background: var(--green-hover); }
+  .nav__menu-cta .button { width: 100%; min-height: 52px; }
   .nav__mode-option { min-width: 40px; min-height: 44px; padding-inline: 0.5rem; font-size: 0.75rem; } /* 44px tall: easy to tap */
 }
 
