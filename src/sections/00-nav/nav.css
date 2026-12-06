@@ -66,6 +66,7 @@
 }
 .nav__link:hover { background: var(--cream-2); }
 .nav__menu-cta { display: none; }
+.nav__menu-mode { display: none; } /* shown inside the menu on phones only */
 
 .nav__actions {
   display: flex;
@@ -182,19 +183,34 @@
   .nav__links.is-open > li:nth-child(5) { transition-delay: 0.20s; }
   .nav__links.is-open > li:nth-child(6) { transition-delay: 0.24s; }
   .nav__links.is-open > li:nth-child(7) { transition-delay: 0.28s; }
+  .nav__links.is-open > li:nth-child(8) { transition-delay: 0.32s; }
   .nav__link { min-height: 48px; padding-inline: 1rem; font-size: var(--text-base); border-radius: var(--radius-md); }
 }
 
+/* Phones: a slimmer bar (logo and Menu only), closer to the top edge, so more of the page shows.
+   Static | Motion moves into the menu. --nav-h and --nav-top also set the hero's top space. */
 @media (max-width: 599px) {
-  .nav { padding-left: 0.625rem; gap: 0.25rem; }
+  :root { --nav-top: calc(8px + env(safe-area-inset-top, 0px)); --nav-h: 52px; }
+  .nav { min-height: var(--nav-h); padding: 0.25rem 0.25rem 0.25rem 0.625rem; gap: 0.25rem; }
+  .nav__actions .nav__mode { display: none; }
+  .nav__menu-mode {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 1rem;
+  }
+  .nav__menu-mode-label { font-size: var(--text-base); font-weight: 600; color: var(--green); }
   .nav__cta { display: none; }
   .nav__menu-cta { display: block; margin-top: 0.5rem; }
   .nav__menu-cta .button { width: 100%; }
+  .nav__menu-cta .button { background: var(--green); color: var(--cream); } /* solid green on the white menu, so it never looks switched off (cream on green 12.7:1) */
+  .nav__menu-cta .button:hover { background: var(--green-hover); }
   .nav__mode-option { min-width: 40px; min-height: 44px; padding-inline: 0.5rem; font-size: 0.75rem; } /* 44px tall: easy to tap */
 }
 
-/* Up to 419px wide the logo, Static | Motion and Menu do not fit next to the wordmark (Menu ran off the screen), so only the logo mark stays. */
-@media (max-width: 419px) {
+/* Up to 339px wide the wordmark and Menu do not fit side by side, so only the logo mark stays. */
+@media (max-width: 339px) {
   .nav__wordmark { display: none; }
   .nav__brand { min-width: 44px; justify-content: center; } /* the logo alone is still 44px wide to tap */
 }
