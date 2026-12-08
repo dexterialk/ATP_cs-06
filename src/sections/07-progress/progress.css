@@ -25,6 +25,8 @@
   @media (max-width: 599px) {
     .vn-progress .tab { min-height: 44px; }
   }
+  /* Static mode switches the grow animation off, so the bars must start at full height. */
+  :root[data-calm="on"] .vn-progress .barx { transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .vn-progress .barx { transform: none; }
     .vn-progress .draw { stroke-dashoffset: 0; }

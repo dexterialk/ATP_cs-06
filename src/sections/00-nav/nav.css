@@ -214,6 +214,8 @@
   }
   .nav__menu-mode-label { font-size: var(--text-sm); font-weight: 600; color: var(--sage-text); } /* 5.3:1 on white */
   .nav__cta { display: none; }
+  .nav__toggle-label { display: none; } /* phones: the three lines alone are the button */
+  .nav__toggle { min-width: 44px; justify-content: center; padding-inline: 0.625rem; }
   .nav__menu-cta { display: block; margin-top: 0.75rem; }
   .nav__menu-cta .button { width: 100%; min-height: 52px; }
   .nav__mode-option { min-width: 40px; min-height: 44px; padding-inline: 0.5rem; font-size: 0.75rem; } /* 44px tall: easy to tap */

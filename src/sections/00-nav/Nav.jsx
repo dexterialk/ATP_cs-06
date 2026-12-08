@@ -30,6 +30,11 @@ export default function Nav() {
             </a>
           </li>
           <li>
+            <a className="nav__link" href="/#solution-modes">
+              Our App
+            </a>
+          </li>
+          <li>
             <a className="nav__link" href="/#team">
               Team
             </a>
@@ -71,11 +76,11 @@ export default function Nav() {
           <a className="button nav__cta" href="/#waitlist">
             Join the waitlist
           </a>
-          <button type="button" className="control nav__toggle" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle="">
+          <button type="button" className="control nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu" data-nav-toggle="">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16"></path>
             </svg>
-            Menu
+            <span className="nav__toggle-label">Menu</span>
           </button>
         </div>
       </nav>
