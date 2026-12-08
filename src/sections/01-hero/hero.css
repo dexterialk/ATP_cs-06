@@ -1,91 +1,56 @@
 @layer sections {
-/* 02 Hero. Quiet layout: headline, text and button on the left, the ball large on the right (stacked on phones).
-   Dark green at the top melting into the cream page below. The ground shadow sits under the ball and is only drawn here.
-   Text contrast (all on the dark part of the gradient, which is never lighter than --green-hover
-   behind any text): cream 9.6:1, accent #a5b3a0 5.6:1, muted paragraph #c2c9be 6.1:1 or better. */
+/* 02 Hero. Light and quiet, like a product page: centred headline, one line of text, one button, then the Smart Ball below.
+   Flat cream background, no gradient. The ground shadow sits under the ball and is only drawn here.
+   Text contrast on cream: headline #1c2a20 12.7:1, second line --sage-text 4.6:1 (large text), paragraph --green-hover 8.2:1. */
 
 .hero {
-  --ball-d: clamp(240px, min(68svh, 44vw), 640px); /* ball diameter: big on laptops, 70% of the width on phones */
-  --focus: var(--cream);
-  --focus-halo: var(--green);
+  --ball-d: clamp(220px, min(70vw, 36svh), 520px); /* ball diameter: 70% of the width on phones, a bit over a third of the screen height on laptops */
+  --focus: var(--green);
+  --focus-halo: var(--cream);
 
   position: relative;
   overflow: clip;
   min-height: 100svh;
   display: flex;
   align-items: center; /* the content sits in the middle of the screen on tall tablets */
-  padding: var(--nav-offset) 0 clamp(90px, 13svh, 150px);
-  background: var(--cream); /* seen only if the gradient layer fails */
-  color: var(--on-green);
+  padding: calc(var(--nav-offset) + 2svh) 0 clamp(32px, 5svh, 64px);
+  background: var(--cream);
+  color: var(--green);
 }
 
-/* ---- Background: deep green to cream, brand colours only ---- */
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    var(--green) 0%,
-    var(--green) 55%,
-    #223226 72%,        /* between --green and --green-hover, keeps text contrast */
-    var(--green-hover) 86%,
-    var(--green-line) 92%,
-    var(--sage) 96.5%,
-    var(--cream) 100%
-  );
-}
-/* A soft sage glow behind the ball; drifts very slowly (transform only). */
-.hero__glow {
-  position: absolute;
-  left: 72%;
-  top: 48%;
-  width: min(1100px, 130vw);
-  aspect-ratio: 1.3;
-  margin: calc(min(1100px, 130vw) / -2.6) 0 0 calc(min(1100px, 130vw) / -2);
-  background: radial-gradient(closest-side, rgb(135 149 133 / 0.42), rgb(135 149 133 / 0.12) 55%, transparent);
-  animation: hero-glow 14s ease-in-out infinite alternate;
-  will-change: transform;
-}
-.hero[data-visible="false"] .hero__glow { animation-play-state: paused; }
-@keyframes hero-glow {
-  from { transform: translate3d(-3%, 0, 0) scale(1); }
-  to   { transform: translate3d(3%, -4%, 0) scale(1.07); }
-}
-
-/* ---- Stage: a grid. Phones: one column (headline, ball, text, button). Laptops: text left, ball right ---- */
+/* ---- Stage: one centred column: headline, text, button, ball ---- */
 .hero__stage {
   position: relative;
-  width: min(100% - 2 * clamp(20px, 5vw, 80px), 1240px);
+  width: min(100% - 40px, 900px);
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: clamp(1rem, 2.4svh, 1.75rem);
-  justify-items: start;
-  text-align: left;
+  justify-items: center;
+  text-align: center;
 }
 
 /* ---- Headline: two calm lines ---- */
 .hero__title {
   grid-area: 1 / 1;
   font-family: var(--font-archivo, "Archivo"), var(--font-display); /* the heavy Archivo already used in Features and Team */
-  font-weight: 800;
-  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 0.9rem + 3.4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .hero__line { display: block; }
-.hero__line--1 { color: var(--on-green); }
-.hero__line--2 { color: var(--on-green-label); } /* the brand's accent green for dark surfaces */
+.hero__line--1 { color: var(--green); }
+.hero__line--2 { color: var(--sage-text); }
 
 /* ---- Ball ---- */
 .hero__ball {
-  grid-area: 2 / 1;
+  grid-area: 4 / 1;
   position: relative;
   width: var(--ball-d);
   height: var(--ball-d);
-  margin: clamp(0.5rem, 2svh, 1.5rem) 0;
+  margin: 1rem 0 0;
   justify-self: center;
   pointer-events: none; /* only the ball's own disc and the spin button take the pointer */
 }
@@ -149,18 +114,18 @@
 
 /* ---- Supporting copy and button ---- */
 .hero__description {
-  grid-area: 3 / 1;
+  grid-area: 2 / 1;
   position: relative;
   z-index: 3;
-  max-width: 38ch;
+  max-width: 34ch;
   text-wrap: balance;
   margin: 0;
-  color: var(--on-green-muted);
+  color: var(--green-hover);
   font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
   line-height: 1.7;
 }
 .hero__actions {
-  grid-area: 4 / 1;
+  grid-area: 3 / 1;
   position: relative;
   z-index: 3;
   margin-top: 0.25rem;
@@ -186,22 +151,6 @@
 }
 
 @keyframes hero-float { 0%, 100% { transform: translate(-50%, calc(-50% + 8px)); } 50% { transform: translate(-50%, calc(-50% - 12px)); } }
-
-/* ---- Laptops and tablets landscape: text on the left, ball on the right ----
-   Empty first and last rows soak up the spare height, so the text stays centred next to the ball. */
-@media (min-width: 900px) {
-  .hero__stage {
-    width: min(100% - 2 * clamp(32px, 6vw, 96px), 1320px);
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto auto 1fr;
-    column-gap: clamp(2rem, 5vw, 5rem);
-    align-items: start;
-  }
-  .hero__title { grid-area: 2 / 1; }
-  .hero__description { grid-area: 3 / 1; }
-  .hero__actions { grid-area: 4 / 1; }
-  .hero__ball { grid-area: 1 / 2 / 6 / 3; align-self: center; margin: 0; }
-}
 
 /* ---- Entrance: plays once on load, one piece after another (about 1.5s in total) ----
    `translate` and `scale` are used instead of `transform` so they never fight the transforms above.
