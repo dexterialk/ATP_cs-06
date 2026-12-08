@@ -214,6 +214,11 @@
   from { opacity: 0; scale: 0.9; }
   to   { opacity: 1; scale: 1; }
 }
+/* The opening logo screen (components/Welcome) sets data-welcome="playing" on <html>; the entrance waits until it lifts. */
+:root[data-welcome="playing"] .hero__line,
+:root[data-welcome="playing"] .hero__ball,
+:root[data-welcome="playing"] .hero__description,
+:root[data-welcome="playing"] .hero__actions { animation-play-state: paused; }
 .hero__line--1      { animation: hero-rise 0.9s var(--ease) 0.05s both; }
 .hero__line--2      { animation: hero-rise 0.9s var(--ease) 0.2s both; }
 .hero__ball         { animation: hero-ball-in 1.1s var(--ease) 0.35s both; }

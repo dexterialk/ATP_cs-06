@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./welcome.css";
 
 // Opening sequence, home page only and once per visit (sessionStorage):
@@ -34,6 +34,15 @@ export default function Welcome() {
     }
     return () => { timers.forEach(clearTimeout); document.documentElement.style.overflow = ""; };
   }, []);
+
+  // While the logo screen is up, the hero holds its entrance animation (hero.css reads data-welcome). It is released
+  // as the logo starts to zoom, so the hero text and ball rise in just as the page opens.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (step === "intro") root.dataset.welcome = "playing";
+    else delete root.dataset.welcome;
+    return () => { delete root.dataset.welcome; };
+  }, [step === "intro"]);
 
   // Escape closes the card.
   useEffect(() => {
