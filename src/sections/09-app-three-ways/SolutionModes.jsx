@@ -6,6 +6,7 @@ export default function SolutionModes() {
   return (
       <section id="solution-modes" className="dx-ps dx-solution" aria-labelledby="solution-modes-title">
         <div className="dx-wrap">
+          <h2 id="solution-modes-title" className="dx-h2 dx-h2--light js-split">Our <em>app</em></h2>
           <ol className="dx-steps js-reveal">
             <li className="dx-step" style={{ "--i": "0" }}>
               <span className="dx-step__n" aria-hidden="true">1</span>

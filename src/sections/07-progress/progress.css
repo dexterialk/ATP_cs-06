@@ -21,6 +21,12 @@
   @media (max-width: 900px) {
     .vn-progress .pg { grid-template-columns: 1fr; }
   }
+  /* Phones: the tabs are 44px tall so they are easy to tap. */
+  @media (max-width: 599px) {
+    .vn-progress .tab { min-height: 44px; }
+  }
+  /* Static mode switches the grow animation off, so the bars must start at full height. */
+  :root[data-calm="on"] .vn-progress .barx { transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .vn-progress .barx { transform: none; }
     .vn-progress .draw { stroke-dashoffset: 0; }

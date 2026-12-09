@@ -54,10 +54,6 @@ export default function Hero() {
 
   return (
     <section ref={heroRef} className="hero" id="top" aria-labelledby="hero-title" data-visible="true">
-      <div className="hero__bg" aria-hidden="true">
-        <div className="hero__glow"></div>
-      </div>
-
       <div className="hero__stage">
         <h1 className="hero__title" id="hero-title">
           <span className="visually-hidden">Dexteria Smart Ball. </span>
@@ -112,13 +108,16 @@ export default function Hero() {
               </svg>
             </button>
           )}
+
+          {/* Ground shadow: sits right under the ball, only in the hero, fading out as the hero scrolls away. */}
+          <div ref={shadowRef} className="hero__shadow" aria-hidden="true"></div>
         </figure>
 
         <p className="hero__description">
           Something new is coming to the world of hand dexterity. A little more movement, a little more possibility.
         </p>
         <div className="hero__actions">
-          <a href="#waitlist" className="button button--light">
+          <a href="#waitlist" className="button">
             Join now
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M7 17 17 7M7 7h10v10"></path>
@@ -126,9 +125,6 @@ export default function Hero() {
           </a>
         </div>
       </div>
-
-      {/* Ground shadow: a separate element, only in the hero, fading out as the hero scrolls away. */}
-      <div ref={shadowRef} className="hero__shadow" aria-hidden="true"></div>
     </section>
   );
 }
