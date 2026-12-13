@@ -8,8 +8,8 @@
   --white: #fffdf8;          /* cards, inputs */
   --green: #1c2a20;          /* main text 12.71:1, dark panels */
   --green-hover: #344a38;    /* button hover; cream on it 8.16:1 */
-  --button: #b7bab8;         /* button fill; dark green text on it 7.66:1 (cream would be 1.66:1, which fails) */
-  --button-hover: #a4a8a5;   /* button hover: a little darker, dark green text on it 6.5:1 */
+  --button: #e3b985;         /* button fill (gold); dark green text on it 8.24:1 (cream would fail) */
+  --button-hover: #d6a86f;   /* button hover: a little darker, dark green text on it 6.91:1 */
   --logo: #636559;           /* logo colour (the logo PNGs are drawn in this colour) */
   --green-line: #526454;     /* decorative lines on dark green */
   --sage: #879585;           /* DECORATIVE SHAPES ONLY: 2.67:1, never text */

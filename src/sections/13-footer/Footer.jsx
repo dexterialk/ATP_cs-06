@@ -35,20 +35,19 @@ const SOCIAL = [
 export default function Footer() {
   return (
     <div className="footer container">
-      <div className="footer__top">
+      <div className="footer__bar">
         <a className="footer__brand" href="/" aria-label="Dexteria home">
           <img className="footer__logo" src="/assets/images/logo/logo-mark.png" alt="" width={96} height={91} loading="lazy" />
           <img className="footer__wordmark" src="/assets/images/logo/logo-text.png" alt="" width={336} height={50} loading="lazy" />
         </a>
-        <p className="footer__contact">
-          <span className="footer__contact-label">Contact us</span>
-          <a className="footer__email" href="mailto:dexteria.lk@gmail.com">
-            dexteria.lk@gmail.com
-          </a>
-        </p>
-      </div>
-      <div className="footer__row">
-        <nav aria-label="Footer">
+        <div className="footer__centre">
+          <p className="footer__contact">
+            <span className="footer__contact-label">Contact us</span>
+            <a className="footer__email" href="mailto:dexteria.lk@gmail.com">
+              dexteria.lk@gmail.com
+            </a>
+          </p>
+          <nav aria-label="Footer">
           <ul className="footer__links" role="list">
             <li>
               <a href="/#contact">
@@ -67,6 +66,7 @@ export default function Footer() {
             </li>
           </ul>
         </nav>
+        </div>
         <ul className="footer__social" role="list">
           {SOCIAL.map(({ name, href, icon }) => (
             <li key={name}>
@@ -79,12 +79,14 @@ export default function Footer() {
           ))}
         </ul>
       </div>
-      <p className="footer__disclaimer">
-        Dexteria is a wellness tool, not a medical device, and does not diagnose or treat any condition. It supports physiotherapy and does not replace it.
-      </p>
-      <p className="footer__copy">
-        © 2026 Dexteria
-      </p>
+      <div className="footer__legal">
+        <p className="footer__disclaimer">
+          Dexteria is a wellness tool, not a medical device, and does not diagnose or treat any condition. It supports physiotherapy and does not replace it.
+        </p>
+        <p className="footer__copy">
+          © 2026 Dexteria
+        </p>
+      </div>
     </div>
   );
 }

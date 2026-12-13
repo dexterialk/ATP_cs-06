@@ -61,6 +61,7 @@
 }
 .nav__link:hover { background: var(--cream-2); }
 .nav__menu-cta { display: none; }
+.nav__menu-mode { display: none; } /* phones only, see the 599px block */
 
 .nav__actions {
   display: flex;
@@ -139,7 +140,11 @@
   .nav__cta { display: none; }
   .nav__menu-cta { display: block; margin-top: 0.5rem; }
   .nav__menu-cta .button { width: 100%; }
-  .nav__mode-option { min-width: 40px; padding-inline: 0.5rem; font-size: 0.75rem; }
+  /* The Static | Motion control moves from the pill into the menu, below the links. */
+  .nav__actions .nav__mode { display: none; }
+  .nav__menu-mode { display: flex; justify-content: center; margin-top: 0.5rem; }
+  .nav__menu-mode .nav__mode { width: 100%; }
+  .nav__menu-mode .nav__mode-option { flex: 1; min-height: 44px; min-width: 44px; font-size: var(--text-sm); }
 }
 
 @media (max-width: 359px) {

@@ -25,4 +25,8 @@
     .vn-progress .barx { transform: none; }
     .vn-progress .draw { stroke-dashoffset: 0; }
   }
+  /* Static mode (data-calm="on") cancels every animation, so the bars must rest at their final size, not at their
+     starting scaleY(0), or the sessions chart disappears. Same for the line chart's draw-in. */
+  :root[data-calm="on"] .vn-progress .barx { transform: none; }
+  :root[data-calm="on"] .vn-progress .draw { stroke-dashoffset: 0; }
 }

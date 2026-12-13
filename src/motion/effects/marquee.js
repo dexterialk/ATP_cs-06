@@ -1,4 +1,4 @@
-// Effect "marquee": the scrolling Move · Mend · Master band and its pause button.
+// Effect "marquee": the scrolling Squeeze · Hold · Steady · Progress band and its pause button.
 // Hover and focus pausing are pure CSS. In Calm mode the band is static.
 
 import { motion } from "../motion-controller.js";

@@ -46,4 +46,6 @@
     .vn *, .vn *::before, .vn *::after { animation: none !important; transition: none !important; }
     .vn .rv { opacity: 1; transform: none; }
   }
+  /* Static mode: show every block in its final state straight away (the same as reduced motion). */
+  :root[data-calm="on"] .vn .rv { opacity: 1; transform: none; }
 }

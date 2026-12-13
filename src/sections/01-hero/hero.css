@@ -31,11 +31,7 @@
   background: linear-gradient(
     180deg,
     var(--green) 0%,
-    var(--green) 40%,
-    #223226 62%,        /* between --green and --green-hover, keeps text contrast */
-    var(--green-hover) 82%,
-    var(--green-line) 89%,
-    var(--sage) 94.5%,
+    var(--green) 90%, /* solid green behind the headline, paragraph and button text; fades to cream in the last 10% */
     var(--cream) 100%
   );
 }

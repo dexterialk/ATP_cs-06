@@ -80,6 +80,12 @@
     .dx-week__hours span:first-child{ grid-column: 2 / span 6; }
     .dx-week__day{ font-size: 10px; }
     .dx-week .dx-dot{ border-radius: 2px; }
+
+    /* The 24-hour grid keeps a readable size and scrolls sideways inside its own box; the day names stay fixed on the left. */
+    .dx-week__scroll{ overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding-block: 8px; margin-block: -8px; /* room for the dot glow */ scrollbar-width: thin; }
+    .dx-week__scroll .dx-week__days,
+    .dx-week__scroll .dx-week__hours{ min-width: 520px; }
+    .dx-week__scroll .dx-week__day{ position: sticky; left: 0; z-index: 2; align-self: stretch; display: flex; align-items: center; background: var(--dx-ink); }
   }
 
   /* Title and one-line explanation of the heat map, above the switch. */

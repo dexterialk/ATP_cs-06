@@ -39,6 +39,18 @@ export default function Nav() {
               Contact Us
             </a>
           </li>
+          {/* Phones only (under 600px): the same Static | Motion control, moved into the menu so the pill stays short.
+              It is hidden everywhere else; the copy in .nav__actions is hidden on phones. Both stay in sync (initCalmToggle wires every group). */}
+          <li className="nav__menu-mode">
+            <div className="nav__mode" role="group" aria-label="Page motion" data-motion-mode="">
+              <button type="button" className="nav__mode-option" aria-pressed="false" data-motion-option="on">
+                Static
+              </button>
+              <button type="button" className="nav__mode-option" aria-pressed="true" data-motion-option="off">
+                Motion
+              </button>
+            </div>
+          </li>
           <li className="nav__menu-cta">
             <a className="button" href="/#waitlist">
               Join the waitlist
