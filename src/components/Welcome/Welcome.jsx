@@ -5,16 +5,17 @@ import "./welcome.css";
 // 1. Opening sequence, once per visit (sessionStorage): the logo fades in on a cream screen, then zooms toward the viewer
 //    and the page appears behind it. Static mode (data-calm="on") skips it.
 // 2. The waitlist card. It does not appear straight away, so it is not stacked on top of the other "Join the waitlist" buttons.
-//    After the visitor has scrolled down a little it opens in the middle of the screen (a dialog with a dimmed backdrop).
+//    Just after the visitor has scrolled past the hero it opens by itself in the middle of the screen (a dialog with a dimmed backdrop).
+//    It opens once each time the page loads, so a reload shows it again.
 //    Closing it (X, Escape or a click on the backdrop) shrinks it into a small round button in the bottom-right corner,
 //    which stays there while scrolling and opens the card again when pressed. The button goes away just before the
 //    waitlist section comes into view (the section has its own form), and stays gone for the rest of the page.
 // The card only links to the waitlist section, so the sign-up form and its Brevo hookup stay in one place (Waitlist.jsx).
 const INTRO_KEY = "dexteria-welcome";
-const CARD_KEY = "dexteria-waitlist-card"; // "min" once the visitor has closed the card: from then on only the small button shows
 const HOLD = 1500;       // ms the logo is shown before it zooms
 const ZOOM = 900;        // ms the zoom lasts
-const SHOW_AFTER = 0.8;  // the card opens after scrolling this many screen heights
+const SHOW_AFTER = 0.8;  // fallback: the card also opens after scrolling this many screen heights
+const AFTER_HERO = 120;  // px of the page below the hero that must be showing before the card opens
 const HIDE_BEFORE = 240; // px before the waitlist section reaches the bottom of the screen, the small button goes away
 const CLOSE_MS = 280;    // ms the card takes to shrink into the button
 
@@ -26,9 +27,7 @@ export default function Welcome() {
     try { return sessionStorage.getItem(INTRO_KEY) || calmOn() ? "done" : "intro"; } catch (e) { return calmOn() ? "done" : "intro"; }
   });
   // Waitlist card: "idle" (not shown yet) -> "modal" (open in the middle) <-> "bubble" (small round button).
-  const [card, setCard] = useState(() => {
-    try { return sessionStorage.getItem(CARD_KEY) === "min" ? "bubble" : "idle"; } catch (e) { return "idle"; }
-  });
+  const [card, setCard] = useState("idle");
   const [closing, setClosing] = useState(false);
   const [nearWaitlist, setNearWaitlist] = useState(false);
   const closeRef = useRef(null);
@@ -82,10 +81,29 @@ export default function Welcome() {
     };
   }, []);
 
+  // ---- Open by itself just after the hero has scrolled out of view (an observer, so it does not depend on scroll events) ----
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    const wl = document.getElementById("waitlist");
+    if (!("IntersectionObserver" in window)) return;
+    const heroObserver = hero && new IntersectionObserver(([entry]) => {
+      // Not visible any more, and gone off the top (not still below the screen): the visitor has scrolled past it.
+      if (!entry.isIntersecting && entry.boundingClientRect.bottom <= AFTER_HERO) {
+        if (document.documentElement.dataset.welcome !== "playing") setCard((c) => (c === "idle" ? "modal" : c));
+      }
+    }, { rootMargin: `-${AFTER_HERO}px 0px 0px 0px` });
+    heroObserver?.observe(hero);
+    const wlObserver = wl && new IntersectionObserver(([entry]) => {
+      const near = entry.isIntersecting || entry.boundingClientRect.top < 0;
+      setNearWaitlist((prev) => (prev === near ? prev : near));
+    }, { rootMargin: `0px 0px ${HIDE_BEFORE}px 0px` });
+    wlObserver?.observe(wl);
+    return () => { heroObserver?.disconnect(); wlObserver?.disconnect(); };
+  }, [step === "intro"]); // runs again when the logo screen lifts, so a page opened already scrolled past the hero still gets the card
+
   // ---- Closing: shrink into the small button ----
   const close = useCallback((toBubble = true) => {
     const finish = () => {
-      try { sessionStorage.setItem(CARD_KEY, "min"); } catch (e) { /* ignore */ }
       focusBubble.current = toBubble;
       setClosing(false);
       setCard("bubble");
