@@ -44,16 +44,7 @@ export default function Nav() {
               Contact Us
             </a>
           </li>
-          <li className="nav__menu-cta">
-            <a className="button" href="/#waitlist">
-              Join the waitlist
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10"></path>
-              </svg>
-            </a>
-          </li>
           <li className="nav__menu-mode">
-            <span className="nav__menu-mode-label">Motion</span>
             <div className="nav__mode" role="group" aria-label="Page motion" data-motion-mode="">
               <button type="button" className="nav__mode-option" aria-pressed="false" data-motion-option="on">
                 Static
@@ -62,6 +53,14 @@ export default function Nav() {
                 Motion
               </button>
             </div>
+          </li>
+          <li className="nav__menu-cta">
+            <a className="button" href="/#waitlist">
+              Join the waitlist
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
           </li>
         </ul>
         <div className="nav__actions">

@@ -239,8 +239,9 @@ export default function DexteriaBall({
       }
       const noSelect = (e) => e.preventDefault()
       const onLeave = () => { ptr.over = false }
+      const isStatic = () => docEl.dataset.calm === "on" // Static mode: the ball never reacts to the pointer
       const onDown = (e) => {
-        if (!interactive || scrolling()) return
+        if (!interactive || scrolling() || isStatic()) return
         setPtr(e); ndc.set((ptr.x / W) * 2 - 1, -((ptr.y / H) * 2 - 1)); ray.setFromCamera(ndc, camera)
         group.updateMatrixWorld(true)
         const h = ray.intersectObject(ball)[0]
@@ -288,13 +289,18 @@ export default function DexteriaBall({
         raf = requestAnimationFrame(loop)
         if (pausedRef.current) { last = now; return } // CHANGED: no drawing while the layer ball is faded out
         const dt = Math.min((now - last) / 1000, 0.05); last = now
-        // Static mode (data-calm="on"): the idle float and sway ease out; dragging still works.
+        // Static mode (data-calm="on"): the idle float and sway ease out, and the ball ignores the pointer (no lean, no drag).
         still += ((docEl.dataset.calm === "on" || reduced ? 1 : 0) - still) * (1 - Math.exp(-dt * 3))
         const live = 1 - still
         if (!reduced) T += dt
         const sc = scrolling()
         if (sc && down) down = false
-        const on = ptr.over && interactive && !sc
+        const staticMode = isStatic()
+        if (staticMode && (drag.on || drag.pending || down)) { // Static was switched on mid-press or mid-drag: let go and settle
+          down = false; drag.pending = false; drag.vyaw = drag.vpitch = 0
+          if (drag.on) { drag.on = false; root.style.cursor = "grab"; document.removeEventListener("selectstart", noSelect); docEl.classList.remove("is-turning-ball") }
+        }
+        const on = ptr.over && interactive && !sc && !staticMode
         const kx = (ptr.x - W / 2) / pxU, ky = -(ptr.y - H / 2) / pxU, dist = Math.hypot(kx, ky)
         const near = on ? Math.exp(-Math.pow(Math.max(0, dist - 1) / 1.6, 2)) : 0
         const tx = on ? Math.max(-1, Math.min(1, kx / 1.3)) * near : 0, ty = on ? Math.max(-1, Math.min(1, ky / 1.3)) * near : 0

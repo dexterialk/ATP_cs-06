@@ -7,7 +7,7 @@ export default function ProblemWeek() {
       <section id="problem-week" className="dx-ps dx-problem" aria-labelledby="problem-week-title">
         <div className="dx-wrap">
           <figure className="dx-week js-reveal" id="dx-week">
-            <div aria-hidden="true">
+            <div className="dx-week__scroll" aria-hidden="true">
               <div className="dx-week__days">
                 <div className="dx-week__row">
                   <span className="dx-week__day">Mon</span>

@@ -11,11 +11,6 @@
   pointer-events: none; /* only the pill itself takes clicks */
 }
 
-/* Slides up out of view while scrolling down, returns on scroll up. Static mode keeps it still. */
-.site-header { transition: transform var(--dur-fast) var(--ease); }
-.site-header.is-hidden { transform: translateY(calc(-100% - var(--nav-top) - 8px)); }
-:root[data-calm="on"] .site-header.is-hidden { transform: none; }
-
 .nav {
   position: relative;
   pointer-events: auto;
@@ -196,7 +191,7 @@
     color: var(--green);
   }
   .nav__links .nav__link:hover { background: transparent; color: var(--sage-text); }
-  .nav__links > li:not(:last-child):not(.nav__menu-cta) { border-bottom: 1px solid rgb(28 42 32 / 0.08); }
+  .nav__links > li:not(:last-child):not(.nav__menu-cta):not(.nav__menu-mode) { border-bottom: 1px solid rgb(28 42 32 / 0.08); }
 }
 
 /* Phones: a slimmer bar (logo and Menu only), closer to the top edge, so more of the page shows.
@@ -205,14 +200,10 @@
   :root { --nav-top: calc(8px + env(safe-area-inset-top, 0px)); --nav-h: 52px; }
   .nav { min-height: var(--nav-h); padding: 0.25rem 0.25rem 0.25rem 0.625rem; gap: 0.25rem; }
   .nav__actions .nav__mode { display: none; }
-  .nav__menu-mode {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.5rem 0.5rem 0;
-  }
-  .nav__menu-mode-label { font-size: var(--text-sm); font-weight: 600; color: var(--sage-text); } /* 5.3:1 on white */
+  /* Static | Motion sits in the menu, below the links and above Join the waitlist, full width with 44px tall options. */
+  .nav__menu-mode { display: flex; justify-content: center; margin-top: 0.5rem; padding: 0; }
+  .nav__menu-mode .nav__mode { width: 100%; }
+  .nav__menu-mode .nav__mode-option { flex: 1; min-height: 44px; min-width: 44px; font-size: var(--text-sm); }
   .nav__cta { display: none; }
   .nav__toggle-label { display: none; } /* phones: the three lines alone are the button */
   .nav__toggle { min-width: 44px; justify-content: center; padding-inline: 0.625rem; }
