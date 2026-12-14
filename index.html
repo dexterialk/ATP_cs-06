@@ -34,6 +34,38 @@
     try { var s = localStorage.getItem("dexteria-calm"); document.documentElement.dataset.calm = (s === "on" || (s !== "off" && matchMedia("(prefers-reduced-motion: reduce)").matches)) ? "on" : "off"; } catch (e) { document.documentElement.dataset.calm = "off"; }
   </script>
 
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dexteria.lk/#organization",
+        "name": "Dexteria",
+        "url": "https://dexteria.lk/",
+        "logo": "https://dexteria.lk/icon-192.png",
+        "email": "dexteria.lk@gmail.com",
+        "sameAs": [
+          "https://www.instagram.com/dexteria.lk",
+          "https://www.facebook.com/profile.php?id=61596224367492",
+          "https://www.linkedin.com/in/dexteria-lk-937b31447"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dexteria.lk/#website",
+        "name": "Dexteria",
+        "url": "https://dexteria.lk/",
+        "inLanguage": "en-GB",
+        "publisher": {
+          "@id": "https://dexteria.lk/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
