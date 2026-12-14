@@ -2,7 +2,7 @@ import "./nav.css";
 
 export default function Nav() {
   return (
-    <header className="site-header" data-site-header="" data-effect="logo-hover">
+    <header className="site-header" data-site-header="">
       <nav className="nav" aria-label="Main">
         <a className="nav__brand" href="/" aria-label="Dexteria home">
           <img className="nav__logo" src="/assets/images/logo/logo-mark.png" alt="" width={96} height={91} />

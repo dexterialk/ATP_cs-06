@@ -18,8 +18,6 @@ import WordStrip from "../components/WordStrip/WordStrip.jsx";
 // Opening logo screen and the closable waitlist card (home page only).
 import Welcome from "../components/Welcome/Welcome.jsx";
 
-// The moving ball layer (src/motion/choreography) follows whichever section is on screen. A section picks the ball's pose with
-// data-ball-state; the hero and the waitlist carry their own ball, and sections without a preset hide the layer's ball.
 export default function Home() {
   return (
     <>

@@ -62,23 +62,14 @@
   --dur-slow: 0.9s;
   --dur-spin: 1.4s;
   --dur-float: 6s;
-  --dur-marquee: 28s;
-
-
-  /* Ball choreography. One damping constant for every preset: higher = snappier.
-     The ball covers 1 - e^(-k*t) of the remaining distance after t seconds. */
-  --ball-damping: 8;
-  --ball-layer-fade: 300ms; /* total time to fade out, switch layer, fade in */
 
   /* Floating nav. --nav-h is updated by nav.js if the nav grows (text zoom). */
   --nav-top: calc(12px + env(safe-area-inset-top, 0px));
   --nav-h: 60px;
   --nav-offset: calc(var(--nav-top) + var(--nav-h) + 16px);
 
-  /* Stacking. The ball sits above the page background, below all content. */
-  --z-ball: 1;
+  /* Stacking order. */
   --z-content: 2;
-  --z-ball-front: 3; /* ball in front of content (hero only); still below the nav */
   --z-nav: 950; /* above the Welcome waitlist card (900) so an open menu is never covered by it, below the opening logo screen (1000) */
   --z-skip: 1002; /* above the nav */
 }

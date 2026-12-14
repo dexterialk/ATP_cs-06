@@ -1,9 +1,9 @@
 // Motion mode (Static | Motion in the nav): the single control for motion on the site.
 // "Static" is Calm mode: data-calm="on".
 //
-// Calm  = the ball jumps to its final pose, every effect shows its final state,
-//         nothing loops, nothing waits to appear.
-// Full  = the choreographed ball and all effects.
+// Calm  = the ball rests, every section shows its final state, nothing loops,
+//         nothing waits to appear.
+// Full  = all motion.
 //
 // Default: Calm when the system asks for reduced motion, otherwise Full.
 // The choice is saved in localStorage ("on" / "off") and applied to <html> as

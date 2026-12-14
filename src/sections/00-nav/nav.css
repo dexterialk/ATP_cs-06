@@ -45,6 +45,9 @@
   flex: none;
 }
 .nav__logo { width: 30px; }
+/* The logo tilts on hover, in Motion mode only. */
+:root[data-calm="off"] .nav__logo { transition: transform var(--dur) var(--ease); }
+:root[data-calm="off"] .nav__brand:hover .nav__logo { transform: rotate(-14deg) scale(1.1); }
 .nav__wordmark { width: 92px; }
 
 .nav__links {

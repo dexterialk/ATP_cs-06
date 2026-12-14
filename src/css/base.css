@@ -169,8 +169,7 @@ main:focus { outline: none; }
 .control[aria-disabled="true"] { cursor: not-allowed; opacity: 0.55; }
 .control[aria-disabled="true"]:hover { border-color: var(--field-border); background: var(--white); }
 
-/* Scroll effects (reveal, headline rise, loops, hover lifts) live in
-   src/motion/effects/. Smooth scrolling is on unless Calm mode is on. */
+/* Smooth scrolling is on unless Calm mode is on. */
 :root[data-calm="off"] { scroll-behavior: smooth; }
 
 /* Calm mode: no animation, no transitions, no smooth scrolling. The head
