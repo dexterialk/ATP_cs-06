@@ -15,19 +15,23 @@ import Contact from "../sections/12-contact/Contact.jsx";
 // One reusable word strip, used three times below.
 import WordStrip from "../components/WordStrip/WordStrip.jsx";
 
+// Opening logo screen and the closable waitlist card (home page only).
+import Welcome from "../components/Welcome/Welcome.jsx";
+
 // The moving ball layer (src/motion/choreography) follows whichever section is on screen. A section picks the ball's pose with
 // data-ball-state; the hero and the waitlist carry their own ball, and sections without a preset hide the layer's ball.
 export default function Home() {
   return (
     <>
+      <Welcome />
       <Hero />                       {/* 01 */}
       <WordStrip tone="green" />     {/* after the hero, green like the original */}
       <ProblemStats />               {/* 02 */}
-      <ProblemWeek />                {/* 03 */}
       <ProblemGaps />                {/* 04 */}
       <Impact />                     {/* 05 */}
       <WordStrip tone="cream" />     {/* before the Smart Ball explanation */}
       <SolutionDemo />               {/* 06 */}
+      <ProblemWeek />                {/* 03 (placed here, between how it helps and progress) */}
       <Progress />                   {/* 07 */}
       <FeaturesSection />            {/* 08 */}
       <SolutionModes />              {/* 09 */}

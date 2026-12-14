@@ -110,7 +110,11 @@ main:focus { outline: none; }
   box-shadow: 0 0 0 6px var(--focus-halo);
 }
 
-/* Buttons */
+/* Buttons: three styles are used across the whole site.
+   1. Primary  .button          dark green pill, cream text (on light surfaces); .button--light is the cream pill for dark surfaces
+   2. Secondary .control        outline pill (previous/next, spin, pause, Menu)
+   3. Toggle   segmented pill   Static | Motion, Without | With Dexteria (and the Progress tabs, as chips)
+   All three are pills with a 44px or taller target and the same hover lift. */
 .button {
   position: relative;
   isolation: isolate;
@@ -122,33 +126,24 @@ main:focus { outline: none; }
   min-height: 48px;
   padding: 0.875rem 1.6875rem;
   border: 0;
-  border-radius: var(--radius);
-  background: var(--button);
-  color: var(--green);
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: var(--cream); /* cream on dark green 12.7:1 */
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
-  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast);
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast), box-shadow var(--dur-fast);
 }
-.button:hover { background: var(--button-hover); transform: translateY(-3px); }
+.button:hover { background: var(--green-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgb(28 42 32 / 0.22); } /* cream on hover green 8.2:1 */
 .button:active { transform: translateY(0); }
-.button::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 50%;
-  z-index: -1;
-  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.22), transparent);
-  transform: translateX(-160%) skewX(-20deg);
-}
-.button:hover::after { transform: translateX(320%) skewX(-20deg); transition: transform 0.8s var(--ease); }
 .button svg { width: 16px; height: 16px; flex: none; transition: transform var(--dur-fast) var(--ease); }
 .button:hover svg { transform: translate(3px, -3px); }
 .button:disabled { cursor: progress; transform: none; }
 
-.button--light { background: var(--button); color: var(--green); }
-.button--light:hover { background: var(--button-hover); }
+/* On dark green surfaces (the hero): a cream pill, green text 12.7:1 */
+.button--light { background: var(--cream); color: var(--green); }
+.button--light:hover { background: var(--white); box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
 
 /* Secondary control: previous/next, spin, pause. 44px minimum target. */
 .control {

@@ -42,6 +42,18 @@ export function initNav(header) {
   });
   desktop.addEventListener("change", () => setOpen(false));
 
+  // ---- Hide on scroll down, show on scroll up ----
+  // Stays visible near the top of the page, while the menu is open, and while the keyboard is focused inside the header.
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    const goingDown = y > lastY;
+    if (Math.abs(y - lastY) < 8) return; // ignore tiny movements
+    lastY = y;
+    const hide = goingDown && y > 160 && !isOpen() && !header.querySelector(":focus-visible");
+    header.classList.toggle("is-hidden", hide);
+  }, { passive: true });
+
   // ---- Keep scroll-padding equal to the nav height (text zoom, wrapping) ----
   if (nav && "ResizeObserver" in window) {
     new ResizeObserver(([entry]) => {

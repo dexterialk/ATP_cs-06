@@ -104,4 +104,7 @@
   .dx-week--with .dx-week__chip--home{ background: #A9B8A4; color: var(--dx-ink); border-color: #A9B8A4; }
 
   .dx-week--with .dx-week__chip--home small{ color: #24392A; }
+
+  /* Phones: the toggle buttons are 44px tall so they are easy to tap. */
+  @media (max-width: 599px){ .dx-week__toggle button{ min-height: 44px; } }
 }
