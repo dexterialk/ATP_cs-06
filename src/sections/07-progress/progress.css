@@ -31,4 +31,6 @@
     .vn-progress .barx { transform: none; }
     .vn-progress .draw { stroke-dashoffset: 0; }
   }
+  /* Static mode also cancels the line chart's draw-in, so it rests at its final state too. */
+  :root[data-calm="on"] .vn-progress .draw { stroke-dashoffset: 0; }
 }

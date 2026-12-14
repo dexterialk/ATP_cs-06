@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { canRun3D } from "../../components/DexteriaBall/can-run-3d.js";
+import { motion } from "../../motion/motion-controller.js";
 import "./hero.css";
 
 // The 3D ball (Three.js) is a large download, so it loads after the text and the still image are on screen.
@@ -13,6 +14,10 @@ export default function Hero() {
   const ballRef = useRef(null);
   const [use3D] = useState(canRun3D);
   const [ready, setReady] = useState(false);
+
+  // The ball only takes pointer input in Motion mode. Follows the Static | Motion control as it changes.
+  const syncPointer = () => ballRef.current?.setPointerEvents(document.documentElement.dataset.calm !== "on");
+  useEffect(() => motion.subscribe(syncPointer), []);
 
   // The ground shadow belongs to the hero only: it fades out as the hero scrolls away and is never drawn again further down.
   // Scroll work is one write of one custom property per animation frame (no layout reads).
@@ -83,7 +88,7 @@ export default function Hero() {
                   floatAmp={0.09}
                   maxPixelRatio={1.5}
                   onBob={onBob}
-                  onReady={() => { ballRef.current?.setPointerEvents(true); setReady(true); }} /* only the ball's own disc takes the pointer */
+                  onReady={() => { syncPointer(); setReady(true); }} /* only the ball's own disc takes the pointer, and only in Motion mode */
                 />
               </Suspense>
             )}
