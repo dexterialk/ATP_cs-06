@@ -65,15 +65,21 @@ export default function Welcome() {
       // "near" stays true once the visitor has reached the waitlist and scrolled on past it
       const near = Boolean(wl) && wl.getBoundingClientRect().top < window.innerHeight + HIDE_BEFORE;
       setNearWaitlist((prev) => (prev === near ? prev : near));
-      if (!near && document.documentElement.dataset.welcome !== "playing" && window.scrollY > window.innerHeight * SHOW_AFTER) {
+      if (!near && document.documentElement.dataset.welcome !== "playing" && (window.scrollY || window.pageYOffset || document.scrollingElement?.scrollTop || 0) > window.innerHeight * SHOW_AFTER) {
         setCard((c) => (c === "idle" ? "modal" : c));
       }
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
     check();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+    // Phones: also check while a finger is moving and when it lifts (some mobile browsers report scrolling late), and when the visual viewport moves.
+    const events = ["scroll", "resize", "touchmove", "touchend", "wheel"];
+    events.forEach((name) => window.addEventListener(name, onScroll, { passive: true }));
+    window.visualViewport?.addEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      events.forEach((name) => window.removeEventListener(name, onScroll));
+      window.visualViewport?.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // ---- Closing: shrink into the small button ----

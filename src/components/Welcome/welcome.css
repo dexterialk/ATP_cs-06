@@ -34,11 +34,11 @@
   .welcome__overlay.is-closing { animation: welcome-fade-out 0.28s ease forwards; }
   .welcome__popup {
     position: relative;
-    width: min(420px, 100%);
+    width: min(340px, 100%);
     max-height: 100%;
     overflow-y: auto;
-    padding: 2rem 1.75rem 1.75rem;
-    border-radius: 1.5rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-radius: 1.25rem;
     background: var(--cream);
     color: var(--green);
     box-shadow: 0 24px 70px rgba(28, 42, 32, 0.4);
@@ -52,8 +52,8 @@
   @keyframes welcome-pop { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: none; } }
   @keyframes welcome-shrink { to { opacity: 0; transform: translate(40vw, 40vh) scale(0.08); } }
   .welcome__label { margin: 0 0 0.5rem; font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-text); }
-  .welcome__title { margin: 0 0 0.5rem; font-size: 1.5rem; line-height: 1.15; }
-  .welcome__text { margin: 0 0 1.25rem; font-size: var(--text-sm, 0.9375rem); line-height: 1.5; color: var(--green-hover); }
+  .welcome__title { margin: 0 0 0.375rem; font-size: 1.25rem; line-height: 1.15; }
+  .welcome__text { margin: 0 0 1rem; font-size: var(--text-sm, 0.8125rem); line-height: 1.5; color: var(--green-hover); }
   .welcome__popup .button { width: 100%; justify-content: center; }
   .welcome__close {
     position: absolute;
@@ -83,8 +83,8 @@
     z-index: 900;
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -98,6 +98,6 @@
   }
   .welcome__bubble:hover { background: var(--green-hover); transform: translateY(-2px); }
   .welcome__bubble:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; box-shadow: 0 0 0 6px var(--cream); }
-  .welcome__bubble svg { width: 24px; height: 24px; }
+  .welcome__bubble svg { width: 20px; height: 20px; }
   @keyframes welcome-bubble-in { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
 }
