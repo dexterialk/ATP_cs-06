@@ -79,7 +79,7 @@
   --z-ball: 1;
   --z-content: 2;
   --z-ball-front: 3; /* ball in front of content (hero only); still below the nav */
-  --z-nav: 1001; /* above the Welcome waitlist card (1000), so an open menu and its Static | Motion control are never covered by it */
+  --z-nav: 950; /* above the Welcome waitlist card (900) so an open menu is never covered by it, below the opening logo screen (1000) */
   --z-skip: 1002; /* above the nav */
 }
 
